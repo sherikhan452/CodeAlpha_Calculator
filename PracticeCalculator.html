@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<style>
+
+    body{
+        padding:0;
+        margin:0;
+        box-sizing:border-box;
+    }
+
+.container{
+    margin:0 auto;
+    padding:0;
+    text-align:center;
+    justify-content:center;
+    width:400px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;   
+    
+
+}
+
+h1{
+    text-align:center;
+    margin-top:20px;
+}
+
+.button{
+    width:100px;
+    background-color: aliceblue;
+    border-radius: 10px;
+    padding:10px;
+    font-size:20px;
+}
+
+#display{
+    font-size:30px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#display{
+    text-align:center;
+    justify-content:center;
+}
+
+input[type="text"]{
+   text-align: center;
+   margin-left: 580px;
+   position:relative;
+   background-color: aliceblue;
+   color:rgb(85, 83, 83);
+    height:50px;
+    border-radius:10px;
+    border:none;
+    margin-bottom:20px;
+}
+
+</style>
+<body>
+     <h1>Calculator</h1>
+    <input type="text" id="display" readonly>
+    <div class="container">
+
+
+
+        <input type="button" id="Cls" class="button" value="C" onclick="Clear()"></button>
+        <input type="button"  class="button" value="+" onclick="appendToDisplay('+')"></button>
+        <input type="button" class="button" value="-" onclick="appendToDisplay('-')"></button>
+        <input type="button" class="button" value="*" onclick="appendToDisplay('*')"></button>
+        <input type="button" class="button" value="/" onclick="appendToDisplay('/')"></button>
+        <input type="button" class="button" value="1" onclick="appendToDisplay('1')"></button>
+        <input type="button"  class="button" value="2" onclick="appendToDisplay('2')"></button>
+        <input type="button" class="button" value="3" onclick="appendToDisplay('3')"></button>
+        <input type="button" class="button" value="4" onclick="appendToDisplay('4')"></button>
+        <input type="button" class="button" value="5" onclick="appendToDisplay('5')"></button>
+         <input type="button" class="button" value="6" onclick="appendToDisplay('6')"></button>
+        <input type="button"  class="button" value="7" onclick="appendToDisplay('7')"></button>
+        <input type="button" class="button" value="8" onclick="appendToDisplay('8')"></button>
+        <input type="button" class="button" value="9" onclick="appendToDisplay('9')"></button>
+        <input type="button" class="button" value="0" onclick="appendToDisplay('0')"></button>
+        <input type="button" class="button" value="=" onclick="calculate()"></button>
+
+
+    </div>
+
+
+
+    <script type="text/javascript">
+
+        // Calculator functionality would go here
+
+        let display = document.getElementById("display");
+
+        function appendToDisplay(value) {
+           display.value += value;
+        }
+
+
+        function Clear(){
+           
+            document.getElementById("display").value = "";
+            
+        }
+
+        function calculate() {
+            try{
+                display.value = eval(display.value);
+            }
+
+            catch(e){
+                display.value = "Error";
+            }
+        }
+    </script>
+</body>
+</html>
